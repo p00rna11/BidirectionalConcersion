@@ -1,32 +1,60 @@
-# Bidirectional Conversion
+# Bidirectional Conversion API using MuleSoft and DataWeave
 <br>
 <br>
-The <strong> BidirectionalConversion</strong> API provides the conversion mapping value <i><b> Number to Letter</b></i> or <i><b> Letter to Number</b></i>
+The BidirectionalConversion API provides conversion between:
 <br>
-<br>
-Before tring to run the code in local make sure Anypoint studio and postman intalled in your machine
-<br>
-To run this code in local download this code from github which is usually zip file so unzip and open it in anypoint studio try running the code in local 
-<br>
-After successfully running code in local go to postmann and create a new collection set method to <B> POST </B> and paste the following endpoint
 
-http://localhost:8081/api/BidirectionalConversion
+- <b> Number → Letter</b> 
+- <b> Letter → Number</b>
+  
+This is implemented in MuleSoft using <b> DataWeave</b> transformation logic.
 
-Following is the example of <i>Request Payload</i> body Make sure to select body and select type <i> JSON</i> 
-## Letter to Number Request Payload
+## Prerequisites
+Before running the project locally, ensure the following tools are installed:
+- Anypoint Studio
+- Postman
+
+## Running the Project Locally
+<ol> 
+  <li>Download the project ZIP from GitHub </li>
+  <li>Extract the ZIP file </li>
+  <li>Open Anypoint Studio → File → Import → Anypoint Studio project from file system </li>
+  <li>Select the extracted folde </li>
+  <li>Run the Mule application using: </li>
+    <i> Run As → Mule Application </i>
+  <br>
+  Once the application starts successfully, it will be available at:
+  <br>
+  <b>http://localhost:8081/api/BidirectionalConversion </b>
+
+</ol>
+
+## Testing the API Using Postman
+<ol> 
+  <li>Open Postman </li>
+  <li>Create a new Collection </li>
+  <li>Create a new POST request </li>
+  <li>Use this endpoint: </li>
+  http://localhost:8081/api/BidirectionalConversion
+  <li> Go to <b> Body → raw → JSON</b></li>
+</ol>
+
+## Example Request Payloads
+
+### Letter to Number Request Payload
 ```json
 {
   "letter": "G"
 }
 ```
-## Number to Letter Request Payload
+### Number to Letter Request Payload
 ```json
 {
   "number": 7
 }
 ```
 
-## Number To Letter / Letter To Number Response
+## Example Response (For Either Conversion)
 ```json
 {
   "letter":"G",
